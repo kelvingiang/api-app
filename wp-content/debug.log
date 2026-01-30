@@ -1,0 +1,94 @@
+[31-Dec-2025 15:21:07 Asia/Ho_Chi_Minh] PHP Warning:  require_once(D:\xampp81\htdocs\api-app/wp-content/themes/api/helpers/jwt.php): Failed to open stream: No such file or directory in D:\xampp81\htdocs\api-app\wp-content\themes\api\helper\function-verify-token.php on line 24
+[31-Dec-2025 15:21:07 Asia/Ho_Chi_Minh] PHP Fatal error:  Uncaught Error: Failed opening required 'D:\xampp81\htdocs\api-app/wp-content/themes/api/helpers/jwt.php' (include_path='D:\xampp81\php\PEAR') in D:\xampp81\htdocs\api-app\wp-content\themes\api\helper\function-verify-token.php:24
+Stack trace:
+#0 D:\xampp81\htdocs\api-app\wp-includes\rest-api\class-wp-rest-server.php(1259): verify_jwt_token(Object(WP_REST_Request))
+#1 D:\xampp81\htdocs\api-app\wp-includes\rest-api\class-wp-rest-server.php(1125): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/api/v1/product...', Array, NULL)
+#2 D:\xampp81\htdocs\api-app\wp-includes\rest-api\class-wp-rest-server.php(439): WP_REST_Server->dispatch(Object(WP_REST_Request))
+#3 D:\xampp81\htdocs\api-app\wp-includes\rest-api.php(467): WP_REST_Server->serve_request('/api/v1/product...')
+#4 D:\xampp81\htdocs\api-app\wp-includes\class-wp-hook.php(341): rest_api_loaded(Object(WP))
+#5 D:\xampp81\htdocs\api-app\wp-includes\class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#6 D:\xampp81\htdocs\api-app\wp-includes\plugin.php(570): WP_Hook->do_action(Array)
+#7 D:\xampp81\htdocs\api-app\wp-includes\class-wp.php(418): do_action_ref_array('parse_request', Array)
+#8 D:\xampp81\htdocs\api-app\wp-includes\class-wp.php(821): WP->parse_request('')
+#9 D:\xampp81\htdocs\api-app\wp-includes\functions.php(1343): WP->main('')
+#10 D:\xampp81\htdocs\api-app\wp-blog-header.php(16): wp()
+#11 D:\xampp81\htdocs\api-app\index.php(17): require('D:\\xampp81\\htdo...')
+#12 {main}
+  thrown in D:\xampp81\htdocs\api-app\wp-content\themes\api\helper\function-verify-token.php on line 24
+[31-Dec-2025 15:42:04 Asia/Ho_Chi_Minh] PHP Warning:  Undefined variable $request in D:\xampp81\htdocs\api-app\wp-content\themes\api\helper\function-verify-token.php on line 46
+[31-Dec-2025 15:42:04 Asia/Ho_Chi_Minh] PHP Fatal error:  Uncaught Error: Call to a member function get_header() on null in D:\xampp81\htdocs\api-app\wp-content\themes\api\helper\function-verify-token.php:46
+Stack trace:
+#0 D:\xampp81\htdocs\api-app\wp-content\themes\api\json\login\json-login.php(2): require_once()
+#1 D:\xampp81\htdocs\api-app\wp-content\themes\api\json\main-json.php(2): require_once('D:\\xampp81\\htdo...')
+#2 D:\xampp81\htdocs\api-app\wp-content\themes\api\functions.php(17): require_once('D:\\xampp81\\htdo...')
+#3 D:\xampp81\htdocs\api-app\wp-settings.php(710): include('D:\\xampp81\\htdo...')
+#4 D:\xampp81\htdocs\api-app\wp-config.php(104): require_once('D:\\xampp81\\htdo...')
+#5 D:\xampp81\htdocs\api-app\wp-load.php(50): require_once('D:\\xampp81\\htdo...')
+#6 D:\xampp81\htdocs\api-app\wp-blog-header.php(13): require_once('D:\\xampp81\\htdo...')
+#7 D:\xampp81\htdocs\api-app\index.php(17): require('D:\\xampp81\\htdo...')
+#8 {main}
+  thrown in D:\xampp81\htdocs\api-app\wp-content\themes\api\helper\function-verify-token.php on line 46
+[31-Dec-2025 15:42:56 Asia/Ho_Chi_Minh] PHP Warning:  Undefined variable $request in D:\xampp81\htdocs\api-app\wp-content\themes\api\helper\function-verify-token.php on line 46
+[31-Dec-2025 15:42:56 Asia/Ho_Chi_Minh] PHP Fatal error:  Uncaught Error: Call to a member function get_header() on null in D:\xampp81\htdocs\api-app\wp-content\themes\api\helper\function-verify-token.php:46
+Stack trace:
+#0 D:\xampp81\htdocs\api-app\wp-content\themes\api\json\login\json-login.php(2): require_once()
+#1 D:\xampp81\htdocs\api-app\wp-content\themes\api\json\main-json.php(2): require_once('D:\\xampp81\\htdo...')
+#2 D:\xampp81\htdocs\api-app\wp-content\themes\api\functions.php(17): require_once('D:\\xampp81\\htdo...')
+#3 D:\xampp81\htdocs\api-app\wp-settings.php(710): include('D:\\xampp81\\htdo...')
+#4 D:\xampp81\htdocs\api-app\wp-config.php(104): require_once('D:\\xampp81\\htdo...')
+#5 D:\xampp81\htdocs\api-app\wp-load.php(50): require_once('D:\\xampp81\\htdo...')
+#6 D:\xampp81\htdocs\api-app\wp-blog-header.php(13): require_once('D:\\xampp81\\htdo...')
+#7 D:\xampp81\htdocs\api-app\index.php(17): require('D:\\xampp81\\htdo...')
+#8 {main}
+  thrown in D:\xampp81\htdocs\api-app\wp-content\themes\api\helper\function-verify-token.php on line 46
+[31-Dec-2025 15:43:00 Asia/Ho_Chi_Minh] PHP Warning:  Undefined variable $request in D:\xampp81\htdocs\api-app\wp-content\themes\api\helper\function-verify-token.php on line 46
+[31-Dec-2025 15:43:00 Asia/Ho_Chi_Minh] PHP Fatal error:  Uncaught Error: Call to a member function get_header() on null in D:\xampp81\htdocs\api-app\wp-content\themes\api\helper\function-verify-token.php:46
+Stack trace:
+#0 D:\xampp81\htdocs\api-app\wp-content\themes\api\json\login\json-login.php(2): require_once()
+#1 D:\xampp81\htdocs\api-app\wp-content\themes\api\json\main-json.php(2): require_once('D:\\xampp81\\htdo...')
+#2 D:\xampp81\htdocs\api-app\wp-content\themes\api\functions.php(17): require_once('D:\\xampp81\\htdo...')
+#3 D:\xampp81\htdocs\api-app\wp-settings.php(710): include('D:\\xampp81\\htdo...')
+#4 D:\xampp81\htdocs\api-app\wp-config.php(104): require_once('D:\\xampp81\\htdo...')
+#5 D:\xampp81\htdocs\api-app\wp-load.php(50): require_once('D:\\xampp81\\htdo...')
+#6 D:\xampp81\htdocs\api-app\wp-blog-header.php(13): require_once('D:\\xampp81\\htdo...')
+#7 D:\xampp81\htdocs\api-app\index.php(17): require('D:\\xampp81\\htdo...')
+#8 {main}
+  thrown in D:\xampp81\htdocs\api-app\wp-content\themes\api\helper\function-verify-token.php on line 46
+[31-Dec-2025 15:43:07 Asia/Ho_Chi_Minh] PHP Warning:  Undefined variable $request in D:\xampp81\htdocs\api-app\wp-content\themes\api\helper\function-verify-token.php on line 46
+[31-Dec-2025 15:43:07 Asia/Ho_Chi_Minh] PHP Fatal error:  Uncaught Error: Call to a member function get_header() on null in D:\xampp81\htdocs\api-app\wp-content\themes\api\helper\function-verify-token.php:46
+Stack trace:
+#0 D:\xampp81\htdocs\api-app\wp-content\themes\api\json\login\json-login.php(2): require_once()
+#1 D:\xampp81\htdocs\api-app\wp-content\themes\api\json\main-json.php(2): require_once('D:\\xampp81\\htdo...')
+#2 D:\xampp81\htdocs\api-app\wp-content\themes\api\functions.php(17): require_once('D:\\xampp81\\htdo...')
+#3 D:\xampp81\htdocs\api-app\wp-settings.php(710): include('D:\\xampp81\\htdo...')
+#4 D:\xampp81\htdocs\api-app\wp-config.php(104): require_once('D:\\xampp81\\htdo...')
+#5 D:\xampp81\htdocs\api-app\wp-load.php(50): require_once('D:\\xampp81\\htdo...')
+#6 D:\xampp81\htdocs\api-app\wp-blog-header.php(13): require_once('D:\\xampp81\\htdo...')
+#7 D:\xampp81\htdocs\api-app\index.php(17): require('D:\\xampp81\\htdo...')
+#8 {main}
+  thrown in D:\xampp81\htdocs\api-app\wp-content\themes\api\helper\function-verify-token.php on line 46
+[31-Dec-2025 16:26:04 Asia/Ho_Chi_Minh] FILES = Array
+(
+)
+
+[12-Jan-2026 15:13:50 Asia/Ho_Chi_Minh] Automatic updates starting...
+[12-Jan-2026 15:13:53 Asia/Ho_Chi_Minh] Automatic updates complete.
+[29-Jan-2026 09:43:56 Asia/Ho_Chi_Minh] Cron reschedule event error for hook: wp_privacy_delete_old_export_files, Error code: could_not_set, Error message: The cron event list could not be saved., Data: {"schedule":"hourly","args":[],"interval":3600}
+[29-Jan-2026 09:44:02 Asia/Ho_Chi_Minh] Automatic updates starting...
+[29-Jan-2026 09:44:02 Asia/Ho_Chi_Minh] Automatic updates complete.
+[29-Jan-2026 11:57:54 Asia/Ho_Chi_Minh] FILES = Array
+(
+    [image] => Array
+        (
+            [name] => hosting.png
+            [full_path] => hosting.png
+            [type] => image/png
+            [tmp_name] => D:\xampp81\tmp\phpDE08.tmp
+            [error] => 0
+            [size] => 15393
+        )
+
+)
+
+[30-Jan-2026 11:04:15 Asia/Ho_Chi_Minh] Automatic updates starting...
+[30-Jan-2026 11:04:17 Asia/Ho_Chi_Minh] Automatic updates complete.

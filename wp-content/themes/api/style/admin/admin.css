@@ -1,0 +1,224 @@
+.row-one-column {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.row-one-column .col {
+  margin: 1rem 0rem;
+}
+
+.row-two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.row-three-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.row-four-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.row-five-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.col {
+  margin: 0.5rem;
+}
+
+.cell-title {
+  width: 100%;
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.cell-text .my-input {
+  height: 1.5rem;
+  width: 99%;
+  border-radius: 0.3rem;
+}
+
+.btn-add-space {
+  clear: both;
+  height: 1.5rem;
+  margin-top: 1rem;
+  margin-bottom: 1.2rem;
+  margin-left: 10px;
+}
+
+.wp-list-table > thead > tr {
+  background-color: #d6d6d6;
+}
+.wp-list-table > thead > tr > .manage-column {
+  text-align: center;
+  font-weight: bold;
+  border-bottom: 0px solid transparent;
+  color: #555555;
+}
+
+.wp-list-table > tfoot > tr {
+  background-color: #d6d6d6;
+}
+.wp-list-table > tfoot > tr > .manage-column {
+  text-align: center;
+  font-weight: bold;
+  border-top: 0px solid transparent;
+  color: #555555;
+}
+
+.wp-list-table > thead > tr > .column-order,
+.wp-list-table > tfoot > tr > .column-order {
+  text-align: center;
+}
+.wp-list-table > thead > tr > .column-order a,
+.wp-list-table > tfoot > tr > .column-order a {
+  margin-left: 30%;
+}
+
+.column-cb {
+  width: 2% !important;
+}
+
+.column-title,
+.column-primary {
+  width: 40%;
+}
+
+.column-author {
+  width: 150px !important;
+  text-align: center;
+}
+
+.column-language,
+.column-home {
+  width: 50px;
+  text-align: center;
+}
+
+.column-order {
+  width: 100px !important;
+}
+.column-order a {
+  margin: auto;
+}
+
+.column-category,
+.column-categories {
+  width: 150px !important;
+  text-align: center;
+}
+
+.column-img {
+  width: 100px;
+  text-align: center;
+}
+.column-img img {
+  width: 50px !important;
+  margin: auto;
+}
+
+.column-link {
+  width: 35%;
+}
+
+.column-status {
+  width: 70px;
+}
+
+.column-create-date,
+.column-date {
+  width: 100px !important;
+  float: right;
+  text-align: center;
+}
+
+.column-slug {
+  width: 100px !important;
+}
+
+.column-order,
+.column-posts {
+  width: 60px;
+  text-align: center;
+}
+
+.column-name {
+  width: 23%;
+}
+
+.without-img {
+  width: 300px;
+  background-color: #e7e3e3;
+  padding: 2rem 0rem;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  color: rgba(139, 139, 139, 0.7529411765);
+}
+
+.img-thumb {
+  width: 300px;
+}
+
+.show-home {
+  background-color: #195700;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 1rem;
+  margin: auto;
+}
+
+.un-show-home {
+  background-color: #b6b5b5;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 1rem;
+  cursor: pointer;
+}
+
+.activeStyle {
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background-color: #ce3d04;
+  margin-top: 10px;
+}
+
+.btn-delete {
+  background-color: #9c6565 !important;
+  color: white !important;
+  border-radius: 0.2rem !important;
+  margin-top: 1.3rem !important;
+  border: 0rem !important;
+}
+.btn-delete:hover {
+  background-color: #890707 !important;
+}
+
+.active_style {
+  width: 20rem;
+  height: 20rem;
+  background-color: green;
+  border-radius: 30rem;
+  margin: 25rem;
+}
+
+.button-row {
+  text-align: right;
+  width: 90%;
+  margin-top: 2rem;
+}
+
+.inside .meta-options .selectit:last-child {
+  display: none;
+}
