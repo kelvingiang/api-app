@@ -1,5 +1,4 @@
 <?php
-
 class Metabox_Member_Information
 {
 
@@ -11,7 +10,7 @@ class Metabox_Member_Information
 
     public function create()
     {
-        $id = 'admin-metabox-home';
+        $id = 'admin-metabox-information';
         $title = __('Member Information');
         $callback = array($this, 'display');
         $screens =  array('member');

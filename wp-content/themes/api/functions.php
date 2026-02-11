@@ -217,3 +217,24 @@ function blankslate_comment_count($count)
         return $count;
     }
 }
+
+
+
+// 在你的 functions.php 或 plugin 文件中
+add_action('rest_api_init', function () {
+    register_rest_route('your-namespace/v1', '/products', [
+        'methods'  => 'GET',
+        'callback' => 'get_product_list',
+        'permission_callback' => '__return_true', // 根據需求調整權限
+        'args' => [
+            '_page' => [
+                'default' => 1,
+                'sanitize_callback' => 'absint',
+            ],
+            '_limit' => [
+                'default' => 4,
+                'sanitize_callback' => 'absint',
+            ],
+        ],
+    ]);
+});

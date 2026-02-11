@@ -11,24 +11,25 @@ add_action('rest_api_init', function () {
 
 function api_login(WP_REST_Request $request)
 {
+    global $wpdb;
     require_once get_stylesheet_directory() . '/helper/jwt.php';
+    require_once(DIR_MODEL . 'model-member-function.php');
 
     // 取 POST 資料
     $username = sanitize_text_field($_POST['user'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    // ===== 測試帳密（寫死）=====
-    if ($username !== 'abc' || $password !== '123456') {
-        return new WP_Error(
-            'invalid',
-            'Invalid test login',
-            ['status' => 401]
-        );
+    $model = new Model_Member_Function();
+    $result  = $model->login($username, $password);
+    // ❗一定要檢查 WP_Error
+    if (is_wp_error($result)) {
+        return $result;
     }
+    $member_id = $result;
 
     // ===== 登入成功 → 發 JWT =====
     $token = jwt_encode([
-        'uid'  => 0,          // ⚠ 測試用，沒有對應 WP user
+        'uid'  => $member_id,          // ⚠ 測試用，沒有對應 WP user
         'role' => 'tester',   // 自訂角色
     ]);
 
@@ -36,9 +37,9 @@ function api_login(WP_REST_Request $request)
         'status' => 'success',
         'token'  => $token,
         'user'   => [
-            'name' => 'Test User',
+            'name' => $username,
             'role' => 'tester',
+            'hash' => $hash
         ],
     ];
 }
-

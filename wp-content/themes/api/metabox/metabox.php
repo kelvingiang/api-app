@@ -10,9 +10,11 @@ class Metabox_Main
     {
         $defaultOption = array(
             'metabox_member_information' => TRUE,
+            'metabox_member_login' => TRUE,
         );
 
         $this->_controller_options = get_option($this->_controller_name, $defaultOption);
+        $this->metabox_member_login();
         $this->metabox_member_information();
 
         add_action('admin_init', array($this, 'do_output_buffer'));
@@ -24,6 +26,14 @@ class Metabox_Main
         if ($this->_controller_options['metabox_member_information']) {
             require_once(DIR_METABOX . 'metabox-information.php');
             new Metabox_Member_Information();
+        }
+    }
+
+    public function metabox_member_login()
+    {
+        if ($this->_controller_options['metabox_member_login']) {
+            require_once(DIR_METABOX . 'metabox-login.php');
+            new Metabox_Member_Login();
         }
     }
 

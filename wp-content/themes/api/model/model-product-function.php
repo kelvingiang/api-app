@@ -14,13 +14,54 @@ class Model_Product_Function
     public function getAll($trash = '0')
     {
         global $wpdb;
-        if (empty($trash)) {
-            $sql = "SELECT * FROM $this->_table WHERE trash = $trash ORDER BY ID DESC;" ;
-        } else {
-            $sql = "SELECT * FROM $this->_table ORDER BY ID DESC;";
-        }
+        $sql = $wpdb->prepare(
+            "SELECT * FROM $this->_table 
+             WHERE trash = %d 
+             ORDER BY ID DESC",
+            $trash
+        );
+
         $row = $wpdb->get_results($sql, ARRAY_A);
         return $row;
+    }
+
+    public function getPaging($offset  = 0, $limit = 10)
+    {
+        global $wpdb;
+        // 計算 offset
+        // $offset = ($page - 1) * $limit;
+
+        $sql = $wpdb->prepare(
+            "SELECT * FROM $this->_table 
+             WHERE trash = '0'
+             ORDER BY ID DESC 
+             LIMIT %d OFFSET %d",
+            $limit,
+            $offset
+        );
+
+
+
+        $row = $wpdb->get_results($sql, ARRAY_A);
+        return $row;
+    }
+
+
+
+    public function getTotal($trash = '0')
+    {
+        global $wpdb;
+
+        if (empty($trash)) {
+            $sql = $wpdb->prepare(
+                "SELECT COUNT(*) FROM $this->_table WHERE trash = %d",
+                $trash
+            );
+        } else {
+            $sql = "SELECT COUNT(*) FROM $this->_table";
+        }
+
+        return (int) $wpdb->get_var($sql);
     }
 
     public function getItem($id)
@@ -118,36 +159,36 @@ class Model_Product_Function
     }
 
 
-// áp dụng cho API từ react js ================================================================================
-    public function updateProduct($id, $data){
-    global $wpdb;
+    // áp dụng cho API từ react js ================================================================================
+    public function updateProduct($id, $data)
+    {
+        global $wpdb;
 
-    return $wpdb->update(
-        $this->_table,   // 你的資料表名稱
-        $data,
-        ['ID' => $id],
-        ['%s','%s','%f','%s'], // 對應 name, category, price, description 格式
-        ['%d']
-    );
-}
+        return $wpdb->update(
+            $this->_table,   // 你的資料表名稱
+            $data,
+            ['ID' => $id],
+            ['%s', '%s', '%f', '%s'], // 對應 name, category, price, description 格式
+            ['%d']
+        );
+    }
 
-public function insertProduct($data){
-    global $wpdb;
-    return $wpdb->insert($this->_table, $data);
-}
-
-
-
-public function deleteProduct($id) {
-    global $wpdb;
-
-    return $wpdb->delete(
-        $this->_table,     // ← 你的商品資料表名稱
-        ['ID' => $id],  // where
-        ['%d']          // where format
-    );
-}
+    public function insertProduct($data)
+    {
+        global $wpdb;
+        return $wpdb->insert($this->_table, $data);
+    }
 
 
 
+    public function deleteProduct($id)
+    {
+        global $wpdb;
+
+        return $wpdb->delete(
+            $this->_table,     // ← 你的商品資料表名稱
+            ['ID' => $id],  // where
+            ['%d']          // where format
+        );
+    }
 }

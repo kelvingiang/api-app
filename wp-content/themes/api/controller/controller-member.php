@@ -54,6 +54,8 @@ class Controller_Member
         unset($columns['date']);
 
         // $columns['img'] = __('Img');
+        $columns['user'] = __('user');
+        $columns['password'] = __('Password');
         $columns['phone'] = __('Phone');
         $columns['email'] = __('E-mail');
         $columns['address'] = __('Address');
@@ -66,6 +68,12 @@ class Controller_Member
     {
         global $post;
         switch ($columns) {
+            case 'user':
+                echo get_post_meta($post->ID, '_metabox_member_user', true);
+                break;
+            case 'password':
+                echo get_post_meta($post->ID, '_metabox_member_password', true);
+                break;
             case 'phone':
                 echo get_post_meta($post->ID, '_metabox_member_phone', true);
                 break;

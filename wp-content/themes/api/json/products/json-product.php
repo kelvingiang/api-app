@@ -19,29 +19,92 @@ function get_product_list(WP_REST_Request $request)
     require_once(DIR_MODEL . 'model-product-function.php');
 
     $model = new Model_Product_Function();
-    $data  = $model->getAll();
+
+    // 獲取分頁參數
+    $page = $request->get_param('_page') ? (int) $request->get_param('_page') : 0;
+    $limit = $request->get_param('_limit') ? (int) $request->get_param('_limit') : 4;
+
+    // 獲取數據
+    $data = $model->getAll('0', $page, $limit);
+    $total = $model->getTotal('0');
+
     $result = [];
 
     if (!empty($data)) {
         foreach ($data as $val) {
             $result[] = [
-                'id'   => (int) $val['ID'],
-                'name'  => $val['name'],
+                'id'          => (int) $val['ID'],
+                'name'        => $val['name'],
                 'description' => $val['description'],
-                'img' => PART_IMAGES . 'product/' . $val['img'],
-                'category' => $val['category'],
-                'price' => $val['price'],
+                'img'         => PART_IMAGES . 'product/' . $val['img'],
+                'category'    => $val['category'],
+                'price'       => $val['price'],
             ];
         }
     }
 
-    // 直接 return 陣列，WP 會自動幫你轉成 JSON & 加上 content-type
+    // 計算是否還有更多數據
+    $hasMore = ($page * $limit) < $total;
+
     return [
         'data'    => $result,
-        'hasMore' => !empty($data),
+        'hasMore' => $hasMore,
+        'total'   => $total,
+        'page'    => $page,
+        'limit'   => $limit,
     ];
 }
 
+
+add_action('rest_api_init', function () {
+    register_rest_route('api/v1', '/products/paging', array(
+        'methods'             => 'GET',
+        'callback'            => 'get_product_paging',
+        // 'permission_callback' => 'verify_jwt_token',
+        'permission_callback' => '__return_true', // 先開放給所有人讀取
+    ));
+});
+
+function get_product_paging(WP_REST_Request $request)
+{
+    require_once(DIR_MODEL . 'model-product-function.php');
+
+    $model = new Model_Product_Function();
+
+    // 獲取分頁參數
+    $offset = $request->get_param('_offset') ? (int) $request->get_param('_offset') : 0;
+    $limit = $request->get_param('_limit') ? (int) $request->get_param('_limit') : 4;
+
+    // 獲取數據
+    $data = $model->getPaging($offset, $limit);
+    $total = $model->getTotal('0');
+
+    $result = [];
+
+    if (!empty($data)) {
+        foreach ($data as $val) {
+            $result[] = [
+                'id'          => (int) $val['ID'],
+                'name'        => $val['name'],
+                'description' => $val['description'],
+                'img'         => PART_IMAGES . 'product/' . $val['img'],
+                'category'    => $val['category'],
+                'price'       => $val['price'],
+            ];
+        }
+    }
+
+    // 計算是否還有更多數據
+    $hasMore = ($offset * $limit) < $total;
+
+    return [
+        'data'    => $result,
+        'hasMore' => $hasMore,
+        'total'   => $total,
+        'offset'    => $offset,
+        'limit'   => $limit,
+    ];
+}
 
 
 /**
@@ -164,7 +227,7 @@ function add_product(WP_REST_Request $request)
     // ⭐ 圖片處理（存到 theme/images/product）
     if (!empty($_FILES['image'])) {
         $filename = upload_product_image('image');
-    }else{
+    } else {
         $filename = 'no-image.jpg';
     }
 
